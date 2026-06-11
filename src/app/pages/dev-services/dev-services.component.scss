@@ -1,0 +1,43 @@
+.tech-band {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  padding: clamp(32px, 5vw, 52px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(500px 240px at 100% 0%, rgba(139, 92, 246, 0.16), transparent 60%),
+    linear-gradient(180deg, rgba(19, 26, 43, 0.55), rgba(11, 15, 26, 0.6));
+}
+
+@media (min-width: 880px) {
+  .tech-band {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 44px;
+  }
+}
+
+.tech-band__head .eyebrow {
+  margin-bottom: 18px;
+}
+
+.tech-band__head h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  margin-bottom: 12px;
+}
+
+.tech-band__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tech-band__chips .chip {
+  padding: 12px 20px;
+  font-size: 0.98rem;
+}
+
+.tech-band__chips .chip app-icon {
+  width: 19px;
+  height: 19px;
+}

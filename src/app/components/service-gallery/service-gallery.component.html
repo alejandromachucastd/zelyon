@@ -1,0 +1,161 @@
+<div class="gallery">
+  <div class="gallery__surface">
+    <div class="gallery__toolbar" appReveal="fade">
+      <div class="gallery__filters">
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            class="gallery__filter"
+            [class.is-active]="selectedCategory === category"
+            (click)="setCategory(category)"
+          >
+            <span class="gallery__filter-dot"></span>
+            {{ category }}
+          </button>
+        }
+      </div>
+      <p class="gallery__meta">
+        {{ filteredItems.length }} {{ itemLabelPlural }}
+        @if (selectedCategory !== allLabel) {
+          <span>en {{ selectedCategory }}</span>
+        }
+      </p>
+    </div>
+
+    <div class="gallery__grid">
+      @for (item of paginatedItems; track item.slug; let i = $index) {
+        <article class="gallery-card card" appReveal [revealDelay]="(i % 3) * 70">
+          <div class="gallery-card__media">
+            <img [src]="item.image" [alt]="item.title" loading="lazy" decoding="async" />
+            <div class="gallery-card__media-overlay"></div>
+            <div class="gallery-card__media-meta">
+              @if (item.client) {
+                <span>{{ item.client }}</span>
+              }
+              @if (item.year) {
+                <span>{{ item.year }}</span>
+              }
+            </div>
+          </div>
+          <div class="gallery-card__top">
+            <span class="icon-chip" [class.icon-chip--purple]="item.category === 'Automatización' || item.category === 'Fiscal'">
+              <app-icon [name]="item.icon"></app-icon>
+            </span>
+            <span class="gallery-card__category">{{ item.category }}</span>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          @if (item.result) {
+            <p class="gallery-card__result">{{ item.result }}</p>
+          }
+          <div class="gallery-card__tags">
+            @for (tag of item.tags.slice(0, 3); track tag) {
+              <span>{{ tag }}</span>
+            }
+          </div>
+          <button type="button" class="gallery-card__link" (click)="openDetail(item)">
+            Ver detalle
+            <app-icon name="arrowRight"></app-icon>
+          </button>
+        </article>
+      }
+    </div>
+
+    <div class="gallery__pagination" appReveal="fade">
+      <button type="button" class="gallery__page-btn" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+        <app-icon name="arrowRight" class="gallery__page-icon gallery__page-icon--prev"></app-icon>
+        Anterior
+      </button>
+      <div class="gallery__page-list">
+        @for (page of pageNumbers; track page) {
+          <button
+            type="button"
+            class="gallery__page"
+            [class.is-active]="currentPage === page"
+            (click)="goToPage(page)"
+          >
+            {{ page }}
+          </button>
+        }
+      </div>
+      <button type="button" class="gallery__page-btn" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
+        Siguiente
+        <app-icon name="arrowRight"></app-icon>
+      </button>
+    </div>
+  </div>
+
+  @if (selectedItem; as item) {
+    <div class="gallery-detail" (click)="closeDetail()">
+      <div class="gallery-detail__panel card" (click)="$event.stopPropagation()">
+        <button type="button" class="gallery-detail__close" (click)="closeDetail()">
+          <app-icon name="plus"></app-icon>
+        </button>
+        <div class="gallery-detail__eyebrow">
+          <span class="icon-chip">
+            <app-icon [name]="item.icon"></app-icon>
+          </span>
+          <div>
+            <p class="gallery-detail__category">{{ item.category }}</p>
+            <h3>{{ item.title }}</h3>
+            <p class="gallery-detail__project-meta">
+              @if (item.client) {
+                <span>{{ item.client }}</span>
+              }
+              @if (item.year) {
+                <span>{{ item.year }}</span>
+              }
+            </p>
+          </div>
+        </div>
+        <div class="gallery-detail__hero">
+          <img [src]="item.image" [alt]="item.title" loading="lazy" decoding="async" />
+        </div>
+        <p class="gallery-detail__description">{{ item.detail || item.description }}</p>
+
+        @if (item.audience) {
+          <div class="gallery-detail__block">
+            <h4>Ideal para</h4>
+            <p>{{ item.audience }}</p>
+          </div>
+        }
+
+        <div class="gallery-detail__columns">
+          <div class="gallery-detail__block">
+            <h4>Lo que incluye</h4>
+            <ul>
+              @for (highlight of item.highlights; track highlight) {
+                <li><app-icon name="check"></app-icon><span>{{ highlight }}</span></li>
+              }
+            </ul>
+          </div>
+
+          @if (item.deliverables?.length) {
+            <div class="gallery-detail__block">
+              <h4>Entregables</h4>
+              <ul>
+                @for (deliverable of item.deliverables; track deliverable) {
+                  <li><app-icon name="check"></app-icon><span>{{ deliverable }}</span></li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <div class="gallery-detail__tags">
+          @for (tag of item.tags; track tag) {
+            <span class="chip">{{ tag }}</span>
+          }
+        </div>
+
+        <div class="gallery-detail__actions">
+          <a [routerLink]="contactLink" class="btn btn-primary">
+            {{ ctaLabel }}
+            <app-icon name="arrowRight"></app-icon>
+          </a>
+          <button type="button" class="btn btn-outline" (click)="closeDetail()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

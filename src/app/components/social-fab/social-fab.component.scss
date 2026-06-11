@@ -1,0 +1,162 @@
+.fab {
+  position: fixed;
+  right: clamp(18px, 3vw, 32px);
+  bottom: clamp(18px, 3vw, 32px);
+  z-index: 94;
+  width: 56px;
+  height: 56px;
+}
+
+/* Social actions stack above the trigger, out of flow so the button stays put */
+.fab__list {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.fab__item {
+  list-style: none;
+  opacity: 0;
+  transform: translateY(18px) scale(0.4);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+  transition-delay: calc(var(--i) * 0.045s);
+}
+
+.fab.is-open .fab__item {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.fab__action {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(11, 15, 26, 0.92);
+  border: 1px solid var(--line-strong);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.8);
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease),
+    border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.fab__action app-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.fab__action:hover {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.fab__action--whatsapp:hover {
+  background: #1faf54;
+  border-color: #1faf54;
+  color: #fff;
+}
+
+.fab__action--facebook:hover {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #fff;
+}
+
+.fab__action--instagram:hover {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  border-color: transparent;
+  color: #fff;
+}
+
+.fab__action--tiktok:hover {
+  background: #0c0c0c;
+  border-color: #25f4ee;
+  color: #25f4ee;
+}
+
+.fab__trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: var(--grad);
+  color: #04131b;
+  box-shadow: 0 14px 30px -10px rgba(34, 211, 238, 0.5);
+  transition: transform 0.3s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.fab__trigger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -12px rgba(34, 211, 238, 0.6);
+}
+
+.fab__icon {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  transition: opacity 0.25s var(--ease), transform 0.3s var(--ease);
+}
+
+.fab__icon--open {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.fab__icon--close {
+  opacity: 0;
+  transform: rotate(0) scale(0.5);
+}
+
+.fab.is-open .fab__icon--open {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.5);
+}
+
+.fab.is-open .fab__icon--close {
+  opacity: 1;
+  transform: rotate(45deg) scale(1); /* a "+" rotated into an "×" */
+}
+
+.fab__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: fab-pulse 2.6s var(--ease) infinite;
+}
+
+.fab.is-open .fab__pulse {
+  animation: none;
+}
+
+@keyframes fab-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45); }
+  70% { box-shadow: 0 0 0 15px rgba(34, 211, 238, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab__item,
+  .fab__icon,
+  .fab__action,
+  .fab__trigger {
+    transition-duration: 0.01ms;
+  }
+  .fab__pulse {
+    animation: none;
+  }
+}

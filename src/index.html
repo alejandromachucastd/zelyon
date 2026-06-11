@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>ZELYON · Tecnología que trasciende</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="ZELYON · Soluciones tecnológicas, desarrollo de software, soporte técnico y servicios contables para hacer crecer tu negocio."
+  >
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZELYON">
+  <meta property="og:title" content="ZELYON · Tecnología que trasciende">
+  <meta
+    property="og:description"
+    content="Soluciones tecnológicas, desarrollo de software, soporte técnico y servicios contables para hacer crecer tu negocio."
+  >
+  <meta property="og:image" content="images/img1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZELYON · Tecnología que trasciende">
+  <meta
+    name="twitter:description"
+    content="Soluciones tecnológicas, desarrollo, soporte técnico y servicios contables para hacer crecer tu negocio."
+  >
+  <meta name="twitter:image" content="images/img1.png">
+  <link rel="icon" type="image/x-icon" href="logonav.ico">
+  <link rel="shortcut icon" href="logonav.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    /* Critical preloader styles - render instantly, before Angular boots */
+    html, body { background: #05070d; }
+    #zelyon-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      background: #05070d;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #zelyon-preloader.is-hidden { opacity: 0; visibility: hidden; }
+    #zelyon-preloader::before {
+      content: '';
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, .18), transparent 65%);
+      filter: blur(20px);
+      animation: zp-breathe 2.6s ease-in-out infinite;
+    }
+    .zp-logo {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: zp-pulse 2.2s ease-in-out infinite;
+    }
+    .zp-word {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 2.7rem;
+      letter-spacing: .3em;
+      color: #fff;
+      padding-left: .3em;
+      text-shadow: 0 0 24px rgba(34, 211, 238, .25);
+    }
+    .zp-bar {
+      position: relative;
+      width: 210px;
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, .08);
+      overflow: hidden;
+    }
+    .zp-bar i {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 35%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #22d3ee, #8b5cf6);
+      animation: zp-load 1.25s ease-in-out infinite;
+    }
+    .zp-text {
+      position: relative;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: .78rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #5e6678;
+    }
+    @keyframes zp-pulse { 0%, 100% { opacity: .8; transform: scale(.98); } 50% { opacity: 1; transform: scale(1.02); } }
+    @keyframes zp-breathe { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.06); } }
+    @keyframes zp-load { 0% { left: -35%; } 100% { left: 100%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .zp-mark,
+      #zelyon-preloader::before,
+      .zp-bar i {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="zelyon-preloader" aria-label="Cargando ZELYON" role="status">
+    <div class="zp-logo">
+      <span class="zp-word">ZELYON</span>
+    </div>
+    <div class="zp-bar"><i></i></div>
+    <div class="zp-text">Cargando tecnología que trasciende...</div>
+  </div>
+  <app-root></app-root>
+</body>
+</html>

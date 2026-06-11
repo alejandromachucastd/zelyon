@@ -1,0 +1,30 @@
+<section class="section">
+  <div class="container">
+    <app-section-header
+      align="center"
+      eyebrow="Testimonios"
+      heading="Lo que dicen nuestros clientes"
+      sub="Negocios que confiaron en ZELYON para su tecnología, su desarrollo y su contabilidad."
+    ></app-section-header>
+
+    <div class="grid grid-3">
+      @for (t of testimonials; track t.name) {
+        <figure class="card testimonial" appReveal [revealDelay]="$index * 90">
+          <div class="testimonial__stars" aria-hidden="true">
+            @for (s of stars; track s) {
+              <app-icon name="star"></app-icon>
+            }
+          </div>
+          <blockquote class="testimonial__quote">{{ t.quote }}</blockquote>
+          <figcaption class="testimonial__author">
+            <span class="testimonial__avatar" aria-hidden="true">{{ t.initials }}</span>
+            <span class="testimonial__meta">
+              <strong>{{ t.name }}</strong>
+              <span class="testimonial__role">{{ t.role }}</span>
+            </span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>

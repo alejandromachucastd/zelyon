@@ -1,0 +1,139 @@
+<app-hero-section
+  [hasAside]="true"
+  eyebrow="Contacto"
+  headline="Hablemos de"
+  accent="tu proyecto"
+  subtitle="Cuéntanos que necesitas y te orientamos con la mejor solución."
+>
+  <app-sphere-3d heroAside variant="contact"></app-sphere-3d>
+</app-hero-section>
+
+<app-marquee [items]="pageMarquee"></app-marquee>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-shell" appReveal>
+      <aside class="contact-showcase">
+        <div class="contact-showcase__media">
+          <div class="contact-showcase__overlay"></div>
+
+          <div class="contact-showcase__content">
+            <h2>Envianos tu <span class="gradient-text">solicitud</span></h2>
+            <p>
+              Completa el formulario y un asesor de <strong>ZELYON</strong> te contactara
+              para ayudarte.
+            </p>
+          </div>
+
+          <div class="contact-showcase__security">
+            <span class="contact-showcase__badge">
+              <app-icon name="shieldCheck"></app-icon>
+            </span>
+            <div>
+              <h3>Tu información esta protegida</h3>
+              <p>
+                Cuidamos tus datos y los usamos solo para atenderte mejor.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="contact-form-panel" appReveal [revealDelay]="120">
+        <app-contact-form></app-contact-form>
+      </div>
+    </div>
+
+    <div class="contact-info card" appReveal [revealDelay]="180">
+      <div class="contact-info__visual">
+        <iframe
+          class="contact-info__map"
+          title="Mapa de cobertura ZELYON"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-102.362%2C21.823%2C-102.252%2C21.930&layer=mapnik&marker=21.8764%2C-102.2644"
+        ></iframe>
+        <div class="contact-info__map-badge">
+          <app-icon name="mapPin"></app-icon>
+          <span>Cobertura local y remota</span>
+        </div>
+      </div>
+
+      <div class="contact-info__content">
+        <h3>Información de <span class="gradient-text">contacto</span></h3>
+
+        <div class="contact-info__grid">
+          @for (item of contactInfo; track item.label) {
+            <div class="contact-info__item">
+              <span class="contact-info__icon"><app-icon [name]="item.icon"></app-icon></span>
+              <div>
+                <span class="contact-info__label">{{ item.label }}</span>
+                @if (item.href) {
+                  <a
+                    [href]="item.href"
+                    [attr.target]="item.external ? '_blank' : null"
+                    [attr.rel]="item.external ? 'noopener' : null"
+                    class="contact-info__value"
+                  >
+                    {{ item.value }}
+                  </a>
+                } @else {
+                  <span class="contact-info__value">{{ item.value }}</span>
+                }
+                <span class="contact-info__detail">{{ item.detail }}</span>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="contact-info__actions">
+          <a [href]="site.whatsappLink" target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <app-icon name="whatsapp"></app-icon>
+            Contactar por WhatsApp
+          </a>
+          <a [href]="site.mailto" class="btn btn-outline">
+            <app-icon name="mail"></app-icon>
+            Enviar correo
+          </a>
+          <a [href]="callLink" target="_blank" rel="noopener" class="btn btn-outline">
+            <app-icon name="phone"></app-icon>
+            Agendar llamada
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="orient" appReveal>
+      <div class="orient__glow"></div>
+      <div class="orient__content">
+        <span class="eyebrow">Orientación inicial</span>
+        <h2>¿No sabes por dónde empezar?</h2>
+        <p>
+          No necesitas tenerlo todo claro. Hacemos un <strong>diagnóstico inicial</strong>,
+          te explicamos tus opciones en lenguaje sencillo y te recomendamos el mejor camino.
+        </p>
+        <a [href]="site.whatsappLink" target="_blank" rel="noopener" class="btn btn-primary">
+          Quiero un diagnóstico
+          <app-icon name="arrowRight"></app-icon>
+        </a>
+      </div>
+
+      <div class="orient__steps">
+        <div class="orient__step"><span>1</span><p>Nos cuentas tu situación</p></div>
+        <div class="orient__step"><span>2</span><p>Hacemos un diagnóstico inicial</p></div>
+        <div class="orient__step"><span>3</span><p>Te proponemos la mejor solución</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-header eyebrow="Preguntas frecuentes" heading="Antes de escribirnos"></app-section-header>
+    <app-faq-accordion [items]="faqs"></app-faq-accordion>
+  </div>
+</section>

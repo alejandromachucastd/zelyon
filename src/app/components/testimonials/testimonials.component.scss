@@ -1,0 +1,61 @@
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.testimonial__stars {
+  display: inline-flex;
+  gap: 3px;
+  color: #f5c451;
+}
+
+.testimonial__stars app-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.testimonial__quote {
+  color: var(--text);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  font-style: normal;
+}
+
+.testimonial__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.testimonial__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--grad-soft);
+  border: 1px solid var(--line-strong);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.testimonial__meta {
+  display: grid;
+  gap: 2px;
+}
+
+.testimonial__meta strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.testimonial__role {
+  font-size: 0.85rem;
+  color: var(--muted);
+}

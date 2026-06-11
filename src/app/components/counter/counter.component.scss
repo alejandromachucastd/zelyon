@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 26px 24px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.counter:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.32);
+}
+
+.counter__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--grad-soft);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  color: var(--cyan-bright);
+}
+
+.counter__icon app-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.counter__num {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.counter__label {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

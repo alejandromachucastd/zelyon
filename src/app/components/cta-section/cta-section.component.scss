@@ -1,0 +1,47 @@
+.cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(700px 320px at 15% 0%, rgba(34, 211, 238, 0.07), transparent 60%),
+    radial-gradient(700px 320px at 100% 120%, rgba(139, 92, 246, 0.07), transparent 60%),
+    linear-gradient(180deg, rgba(17, 23, 37, 0.7), rgba(10, 14, 23, 0.7));
+  padding: clamp(40px, 6vw, 72px);
+  text-align: center;
+}
+
+.cta__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px 200px at 50% -10%, rgba(34, 211, 238, 0.07), transparent 70%);
+  pointer-events: none;
+}
+
+.cta__content {
+  position: relative;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.cta .eyebrow {
+  margin-bottom: 20px;
+}
+
+.cta h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+}
+
+.cta p {
+  margin-top: 18px;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 32px;
+}

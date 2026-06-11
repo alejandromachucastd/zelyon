@@ -1,0 +1,111 @@
+<app-hero-section
+  [hasAside]="true"
+  eyebrow="Servicios contables"
+  headline="Servicios contables, fiscales y"
+  accent="trámites profesionales"
+  subtitle="Tu negocio en orden y tus obligaciones al día, con respaldo profesional."
+>
+  <a routerLink="/contacto" class="btn btn-primary">
+    Solicitar asesoría
+    <app-icon name="arrowRight"></app-icon>
+  </a>
+  <a href="#alianza" class="btn btn-outline">Nuestra alianza</a>
+  <app-sphere-3d heroAside variant="accounting"></app-sphere-3d>
+</app-hero-section>
+
+<app-marquee [items]="pageMarquee"></app-marquee>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="acc-intro" appReveal>
+      <span class="acc-intro__seal">
+        <app-icon name="seal"></app-icon>
+      </span>
+      <p class="acc-intro__text">
+        En <strong>ZELYON</strong> ofrecemos soluciones contables y fiscales junto a
+        <strong>T de Leon Despacho</strong>, con atención profesional para personas físicas,
+        emprendedores y empresas.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-section-header
+      eyebrow="Portafolio"
+      heading="Casos de apoyo contable y fiscal"
+      sub="Referencias de trabajo realizado."
+    ></app-section-header>
+    <app-service-gallery [items]="portfolioItems" itemLabelPlural="proyectos" ctaLabel="Solicitar algo similar"></app-service-gallery>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-section-header
+      eyebrow="Servicios"
+      heading="Servicios contables disponibles"
+      sub="Lo que puedes contratar."
+    ></app-section-header>
+    <app-service-rail [items]="services"></app-service-rail>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-promo-section
+      eyebrow="Orden y tranquilidad"
+      title="Tu negocio en orden, tus obligaciones al día"
+      [paragraphs]="[
+        'Una buena organización contable evita problemas y te da claridad financiera.',
+        'Con ZELYON dejas de improvisar: un respaldo profesional cuida tus obligaciones mientras tu te enfocas en crecer.'
+      ]"
+      [points]="[
+        'Evita multas, recargos y sorpresas con el SAT',
+        'Claridad sobre la salud financiera de tu negocio',
+        'Decisiones basadas en información ordenada'
+      ]"
+      icon="checkCircle"
+      badge="Cumplimiento al día"
+    ></app-promo-section>
+  </div>
+</section>
+
+<section class="section section--tight" id="alianza">
+  <div class="container">
+    <div class="alliance" appReveal>
+      <div class="alliance__seal">
+        <app-icon name="seal"></app-icon>
+      </div>
+      <span class="eyebrow">Alianza profesional</span>
+      <h2>En asociación con <span class="alliance__name">T de Leon Despacho</span></h2>
+      <p>
+        Nos respaldamos en <strong>T de Leon Despacho</strong>, especialistas en atención
+        contable, fiscal y administrativa. Una alianza que te da un servicio serio, confiable
+        y solido.
+      </p>
+      <div class="alliance__badges">
+        <span class="chip"><app-icon name="shieldCheck"></app-icon>Atención profesional</span>
+        <span class="chip"><app-icon name="lock"></app-icon>Manejo confidencial</span>
+        <span class="chip"><app-icon name="scale"></app-icon>Respaldo fiscal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-header eyebrow="Preguntas frecuentes" heading="Dudas sobre nuestros servicios contables"></app-section-header>
+    <app-faq-accordion [items]="faqs"></app-faq-accordion>
+  </div>
+</section>
+
+<app-cta-section
+  eyebrow="Pon tu negocio en orden"
+  title="¿Quieres mantener tu contabilidad y tus impuestos al día?"
+  text="Cuéntanos tu situación y te orientamos con una asesoría profesional, sin compromiso."
+  primaryLabel="Solicitar asesoría contable"
+  secondaryLabel="Conocer ZELYON"
+  secondaryLink="/nosotros"
+></app-cta-section>

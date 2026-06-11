@@ -1,0 +1,115 @@
+<app-hero-section
+  [hasAside]="true"
+  eyebrow="Servicios técnicos"
+  headline="Soporte técnico profesional para tu"
+  accent="negocio y tus equipos"
+  subtitle="Mantenemos tu tecnología funcionando para que te enfoques en tu negocio."
+>
+  <a routerLink="/contacto" class="btn btn-primary">
+    Solicitar soporte
+    <app-icon name="arrowRight"></app-icon>
+  </a>
+  <a href="#paquetes" class="btn btn-outline">Ver paquetes</a>
+  <app-sphere-3d heroAside variant="tech"></app-sphere-3d>
+</app-hero-section>
+
+<app-marquee [items]="pageMarquee"></app-marquee>
+
+<section class="section">
+  <div class="container">
+    <app-section-header
+      eyebrow="Portafolio"
+      heading="Casos y soluciones implementadas"
+      sub="Trabajo realizado y casos representativos."
+    ></app-section-header>
+    <app-service-gallery [items]="portfolioItems" itemLabelPlural="proyectos" ctaLabel="Solicitar algo similar"></app-service-gallery>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-section-header
+      eyebrow="Servicios"
+      heading="Servicios técnicos disponibles"
+      sub="Lo que puedes contratar."
+    ></app-section-header>
+    <app-service-rail [items]="services"></app-service-rail>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-promo-section
+      eyebrow="No pierdas tiempo"
+      title="Evita pérdidas de tiempo por fallas técnicas"
+      [paragraphs]="[
+        'Un equipo lento o una red mal configurada pueden frenar tu operación y costarte ventas y tiempo.',
+        'Con ZELYON tienes un soporte que previene y resuelve a tiempo.'
+      ]"
+      [points]="[
+        'Menos interrupciones en tu día a día',
+        'Equipos más rápidos y confiables',
+        'Respuesta ágil cuando algo falla'
+      ]"
+      icon="zap"
+      badge="Operación sin frenos"
+    ></app-promo-section>
+  </div>
+</section>
+
+<section class="section" id="paquetes">
+  <div class="container">
+    <app-section-header
+      align="center"
+      eyebrow="Planes a tu medida"
+      heading="Paquetes sugeridos"
+      sub="Tres rutas claras para empezar."
+    ></app-section-header>
+
+    <div class="packages grid grid-3">
+      @for (p of packages; track p.name) {
+        <article class="package" [class.package--featured]="p.featured" appReveal [revealDelay]="$index * 100">
+          @if (p.featured) {
+            <span class="package__tag">Más solicitado</span>
+          }
+          <h3>{{ p.name }}</h3>
+          <p class="package__tagline">{{ p.tagline }}</p>
+          <ul class="package__features">
+            @for (f of p.features; track f) {
+              <li><app-icon name="check"></app-icon><span>{{ f }}</span></li>
+            }
+          </ul>
+          <a routerLink="/contacto" class="btn" [class.btn-primary]="p.featured" [class.btn-outline]="!p.featured">
+            Solicitar este plan
+          </a>
+        </article>
+      }
+    </div>
+    <p class="packages__note text-center text-muted mt-m">
+      No estas seguro de cual elegir? Te ayudamos a definir el plan ideal sin compromiso.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-section-header align="center" eyebrow="Cómo trabajamos" heading="Nuestro proceso de servicio"></app-section-header>
+    <app-process-steps [steps]="process"></app-process-steps>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-header eyebrow="Preguntas frecuentes" heading="Dudas sobre nuestros servicios técnicos"></app-section-header>
+    <app-faq-accordion [items]="faqs"></app-faq-accordion>
+  </div>
+</section>
+
+<app-cta-section
+  eyebrow="Estamos para ayudarte"
+  title="¿Tienes un equipo fallando o una red por configurar?"
+  text="Cuéntanos qué necesitas y te damos una solución técnica rápida y profesional."
+  primaryLabel="Solicitar soporte técnico"
+  secondaryLabel="Ver desarrollo de software"
+  secondaryLink="/desarrollo"
+></app-cta-section>

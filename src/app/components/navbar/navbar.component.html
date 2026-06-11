@@ -1,0 +1,107 @@
+<header class="nav" [class.nav--scrolled]="scrolled" [class.nav--open]="open">
+  <div class="container">
+    <div class="nav__shell">
+      <nav class="nav__menu" aria-label="Principal">
+        <div class="nav__links nav__links--left">
+          @for (link of leftLinks; track link.path) {
+            <a
+              #navLink
+              [routerLink]="link.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+              (click)="close()"
+              (mouseenter)="setIndicator(navLink)"
+              (mouseleave)="clearIndicator()"
+            >
+              <span>{{ link.label }}</span>
+            </a>
+          }
+        </div>
+
+        <a routerLink="/" class="nav__brand" (click)="close()" aria-label="ZELYON inicio">
+          <span class="nav__brand-copy">
+            <span class="nav__brand-title">ZELYON</span>
+            <span class="nav__brand-subtitle">Technology Solutions</span>
+          </span>
+        </a>
+
+        <div class="nav__links nav__links--right">
+          @for (link of rightLinks; track link.path) {
+            <a
+              #navLink
+              [routerLink]="link.path"
+              routerLinkActive="active"
+              (click)="close()"
+              (mouseenter)="setIndicator(navLink)"
+              (mouseleave)="clearIndicator()"
+            >
+              <span>{{ link.label }}</span>
+            </a>
+          }
+        </div>
+
+        <span
+          class="nav__indicator"
+          [class.is-visible]="indicatorVisible"
+          [style.transform]="'translateX(' + indicatorLeft + 'px)'"
+          [style.width.px]="indicatorWidth"
+          aria-hidden="true"
+        ></span>
+      </nav>
+
+      <div class="nav__actions">
+        <button
+          class="nav__burger"
+          type="button"
+          (click)="toggle()"
+          [attr.aria-expanded]="open"
+          aria-controls="mobile-menu"
+          aria-label="Menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="nav__backdrop" [class.is-visible]="scrolled" aria-hidden="true"></div>
+
+<div class="nav-mobile" id="mobile-menu" [class.is-open]="open" (click)="close()">
+  <nav class="nav-mobile__list" aria-label="Navegación movil">
+    @for (link of menuLinks; track link.path; let i = $index) {
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+        (click)="close()"
+        class="nav-mobile__link"
+        [style.--i]="i"
+      >
+        <span class="nav-mobile__index">{{ '0' + (i + 1) }}</span>
+        <span class="nav-mobile__label">{{ link.label }}</span>
+        <app-icon name="arrowRight" class="nav-mobile__arrow"></app-icon>
+      </a>
+    }
+  </nav>
+
+  <div class="nav-mobile__footer">
+    <a routerLink="/contacto" (click)="close()" class="btn btn-primary nav-mobile__cta">
+      Solicitar cotización
+      <app-icon name="arrowRight"></app-icon>
+    </a>
+    <a [href]="whatsappLink" target="_blank" rel="noopener" class="nav-mobile__wa" (click)="close()">
+      <app-icon name="whatsapp"></app-icon>
+      Escribenos por WhatsApp
+    </a>
+    <div class="nav-mobile__socials">
+      @for (s of socials; track s.label) {
+        <a [href]="socialUrl(s.url)" target="_blank" rel="noopener" [attr.aria-label]="s.label">
+          <app-icon [name]="s.icon"></app-icon>
+        </a>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="nav__spacer"></div>

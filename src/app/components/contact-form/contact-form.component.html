@@ -1,0 +1,140 @@
+<div class="cform">
+  @if (!submitted) {
+    <form class="cform__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="cform__row">
+        <div class="field">
+          <label for="name">Nombre completo</label>
+          <div class="field__control">
+            <span class="field__icon"><app-icon name="user"></app-icon></span>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Como te llamas?"
+              [class.is-invalid]="invalid('name')"
+            />
+          </div>
+          @if (invalid('name')) {
+            <span class="field__err">Escribe tu nombre completo.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="company">Empresa (opcional)</label>
+          <div class="field__control">
+            <span class="field__icon"><app-icon name="briefcase"></app-icon></span>
+            <input id="company" type="text" formControlName="company" placeholder="Nombre de tu empresa" />
+          </div>
+        </div>
+      </div>
+
+      <div class="cform__row">
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <div class="field__control">
+            <span class="field__icon"><app-icon name="mail"></app-icon></span>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="tucorreo@ejemplo.com"
+              [class.is-invalid]="invalid('email')"
+            />
+          </div>
+          @if (invalid('email')) {
+            <span class="field__err">Ingresa un correo valido.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="phone">Teléfono</label>
+          <div class="field__control">
+            <span class="field__icon"><app-icon name="phone"></app-icon></span>
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="Tu numero de contacto"
+              [class.is-invalid]="invalid('phone')"
+            />
+          </div>
+          @if (invalid('phone')) {
+            <span class="field__err">Ingresa un teléfono valido.</span>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="service">Servicio de interes</label>
+        <div class="field__control select-wrap">
+          <span class="field__icon"><app-icon name="workflow"></app-icon></span>
+          <div class="select-wrap__native">
+            <select id="service" formControlName="service" [class.is-invalid]="invalid('service')">
+              <option value="" disabled>Selecciona el servicio que necesitas</option>
+              @for (s of services; track s) {
+                <option [value]="s">{{ s }}</option>
+              }
+            </select>
+            <app-icon name="chevronDown"></app-icon>
+          </div>
+        </div>
+        @if (invalid('service')) {
+          <span class="field__err">Elige el tipo de servicio.</span>
+        }
+      </div>
+
+      <div class="field field--message">
+        <label for="message">Mensaje</label>
+        <div class="field__control field__control--textarea">
+          <span class="field__icon"><app-icon name="message"></app-icon></span>
+          <textarea
+            id="message"
+            rows="5"
+            formControlName="message"
+            [attr.maxlength]="maxMessageLength"
+            placeholder="Cuéntanos que necesita tu negocio..."
+            [class.is-invalid]="invalid('message')"
+          ></textarea>
+        </div>
+        <div class="field__meta">
+          @if (invalid('message')) {
+            <span class="field__err">Describe brevemente tu necesidad.</span>
+          } @else {
+            <span></span>
+          }
+          <span class="field__count">{{ messageLength }} / {{ maxMessageLength }}</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        <app-icon name="send"></app-icon>
+        Enviar solicitud
+      </button>
+
+      <p class="cform__note">
+        <app-icon name="lock"></app-icon>
+        Te respondemos normalmente el mismo día habil.
+      </p>
+    </form>
+  } @else {
+    <div class="cform__success">
+      <span class="cform__check">
+        <app-icon name="checkCircle"></app-icon>
+      </span>
+      <h3>Gracias. Recibimos tu solicitud</h3>
+      <p>
+        Un asesor de ZELYON revisara tu mensaje y te contactara muy pronto. Si prefieres una
+        respuesta inmediata, envianos los datos por WhatsApp.
+      </p>
+      <div class="cform__success-actions">
+        <a [href]="whatsappLink" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <app-icon name="whatsapp"></app-icon>
+          Enviar por WhatsApp
+        </a>
+        <button type="button" class="btn btn-outline" (click)="reset()">
+          Enviar otra solicitud
+        </button>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,48 @@
+<div class="srail" appReveal="fade">
+  <div class="srail__top">
+    <div class="srail__intro">
+      <span class="srail__eyebrow">Explora servicios</span>
+      <p class="srail__caption">Desliza para revisar cada capacidad con una lectura más clara y una vista más limpia.</p>
+    </div>
+    <div class="srail__nav">
+      <div class="srail__counter">{{ activeIndex + 1 }} / {{ items.length }}</div>
+      <button type="button" class="srail__btn" (click)="scroll(-1)" aria-label="Anterior">
+        <app-icon name="arrowRight" class="srail__btn-prev"></app-icon>
+      </button>
+      <button type="button" class="srail__btn" (click)="scroll(1)" aria-label="Siguiente">
+        <app-icon name="arrowRight"></app-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="srail__track" #track (scroll)="onTrackScroll()">
+    @for (item of items; track item.title; let i = $index) {
+      <article class="srail-card" [class.is-active]="activeIndex === i">
+        <div class="srail-card__header">
+          <span class="icon-chip"><app-icon [name]="item.icon"></app-icon></span>
+          <span class="srail-card__index">0{{ i + 1 }}</span>
+        </div>
+        <h3>{{ item.title }}</h3>
+        @if (item.description) {
+          <p>{{ item.description }}</p>
+        }
+        <div class="srail-card__footer">
+          <span>Servicio</span>
+          <app-icon name="arrowRight"></app-icon>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="srail__dots" aria-label="Paginación del carrusel">
+    @for (item of items; track item.title; let i = $index) {
+      <button
+        type="button"
+        class="srail__dot"
+        [class.is-active]="activeIndex === i"
+        [attr.aria-label]="'Ir al servicio ' + (i + 1)"
+        (click)="goTo(i)"
+      ></button>
+    }
+  </div>
+</div>

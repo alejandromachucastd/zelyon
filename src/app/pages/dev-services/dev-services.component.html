@@ -1,0 +1,117 @@
+<app-hero-section
+  [hasAside]="true"
+  eyebrow="Desarrollo de software"
+  headline="Desarrollo de software y soluciones digitales"
+  accent="a la medida"
+  subtitle="Páginas web, sistemas, automatización e IA a la medida de tu negocio."
+>
+  <a routerLink="/contacto" class="btn btn-primary">
+    Cotizar mi proyecto
+    <app-icon name="arrowRight"></app-icon>
+  </a>
+  <a href="#tipos" class="btn btn-outline">Ver tipos de proyectos</a>
+  <app-sphere-3d heroAside variant="dev"></app-sphere-3d>
+</app-hero-section>
+
+<app-marquee [items]="pageMarquee"></app-marquee>
+
+<section class="section">
+  <div class="container">
+    <app-section-header
+      eyebrow="Portafolio"
+      heading="Proyectos digitales y casos de implementación"
+      sub="Proyectos entregados y casos reales."
+    ></app-section-header>
+    <app-service-gallery [items]="portfolioItems" itemLabelPlural="proyectos" ctaLabel="Cotizar algo similar"></app-service-gallery>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-section-header
+      eyebrow="Servicios"
+      heading="Servicios de desarrollo disponibles"
+      sub="Lo que hacemos, de un vistazo."
+    ></app-section-header>
+    <app-service-rail [items]="services"></app-service-rail>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-promo-section
+      variant="purple"
+      eyebrow="Trabaja con inteligencia"
+      title="Convierte procesos manuales en sistemas inteligentes"
+      [paragraphs]="[
+        'Lo que hoy haces a mano o en hojas de calculo puede convertirse en un sistema que trabaja por ti: menos tiempo, menos errores y más control.',
+        'Automatizamos tareas, centralizamos tu información y aplicamos IA donde realmente aporta valor.'
+      ]"
+      [points]="[
+        'Menos tareas repetitivas y errores humanos',
+        'Información centralizada y siempre disponible',
+        'Mejor control y decisiones basadas en datos'
+      ]"
+      icon="ai"
+      badge="Software inteligente"
+    ></app-promo-section>
+  </div>
+</section>
+
+<section class="section" id="tipos">
+  <div class="container">
+    <app-section-header
+      align="center"
+      eyebrow="Tipos de proyectos"
+      heading="¿Qué podemos construir para ti?"
+      sub="Un mapa rápido de lo que podemos construir."
+    ></app-section-header>
+    <div class="grid grid-3">
+      @for (t of projectTypes; track t.title) {
+        <app-value-card [icon]="t.icon" [title]="t.title" [description]="t.description" [delay]="$index * 80"></app-value-card>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-section-header align="center" eyebrow="Cómo desarrollamos" heading="Un proceso de desarrollo ordenado"></app-section-header>
+    <app-process-steps [steps]="process"></app-process-steps>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="tech-band" appReveal>
+      <div class="tech-band__head">
+        <span class="eyebrow">Tecnología que usamos</span>
+        <h2>Herramientas modernas y escalables</h2>
+        <p class="text-muted">
+          Construimos sobre tecnologías actuales, seguras y preparadas para crecer contigo.
+        </p>
+      </div>
+      <div class="tech-band__chips">
+        @for (t of technologies; track t.label) {
+          <span class="chip"><app-icon [name]="t.icon"></app-icon>{{ t.label }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-header eyebrow="Preguntas frecuentes" heading="Dudas sobre desarrollo de software"></app-section-header>
+    <app-faq-accordion [items]="faqs"></app-faq-accordion>
+  </div>
+</section>
+
+<app-cta-section
+  eyebrow="Hagamos tu proyecto realidad"
+  title="¿Tienes una idea o un proceso que quieras digitalizar?"
+  text="Cuéntanos qué necesitas y diseñamos contigo la solución de software ideal."
+  primaryLabel="Cotizar mi proyecto"
+  secondaryLabel="Ver servicios contables"
+  secondaryLink="/contabilidad"
+></app-cta-section>

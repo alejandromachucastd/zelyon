@@ -1,0 +1,79 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <app-logo size="lg" [showMark]="false"></app-logo>
+        <p class="footer__slogan">{{ site.slogan }}</p>
+        <p class="footer__pitch">
+          Soluciones tecnológicas, desarrollo de software, soporte técnico y respaldo
+          contable profesional para hacer crecer tu negocio.
+        </p>
+        <div class="footer__socials">
+          @for (s of site.socials; track s.label) {
+            <a
+              [href]="socialUrl(s.url)"
+              target="_blank"
+              rel="noopener"
+              [attr.aria-label]="s.label"
+              class="footer__social"
+            >
+              <app-icon [name]="s.icon"></app-icon>
+            </a>
+          }
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Navegación</h4>
+        <ul>
+          @for (item of menu; track item.path) {
+            <li><a [routerLink]="item.path">{{ item.label }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a routerLink="/servicios-tecnicos">Soporte técnico</a></li>
+          <li><a routerLink="/desarrollo">Desarrollo de software</a></li>
+          <li><a routerLink="/desarrollo">Automatización e IA</a></li>
+          <li><a routerLink="/contabilidad">Servicios contables</a></li>
+          <li><a routerLink="/contabilidad">Trámites ante el SAT</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contacto</h4>
+        <ul class="footer__contact">
+          <li>
+            <app-icon name="whatsapp"></app-icon>
+            <a [href]="site.whatsappLink" target="_blank" rel="noopener">WhatsApp directo</a>
+          </li>
+          <li>
+            <app-icon name="mail"></app-icon>
+            <a [href]="site.mailto">{{ site.email }}</a>
+          </li>
+          <li>
+            <app-icon name="clock"></app-icon>
+            <span>{{ site.hours }}</span>
+          </li>
+          <li>
+            <app-icon name="mapPin"></app-icon>
+            <span>{{ site.zone }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="hr-line" />
+
+    <div class="footer__bottom">
+      <p>© {{ year }} ZELYON. Todos los derechos reservados.</p>
+      <span class="footer__cross" aria-label="Cruz">&#10013;</span>
+      <p class="footer__legal">
+        Servicios contables en asociación con <strong>T de León Despacho</strong>.
+      </p>
+    </div>
+  </div>
+</footer>

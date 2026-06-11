@@ -1,0 +1,170 @@
+<app-hero-section
+  [hasAside]="true"
+  eyebrow="Acerca de nosotros"
+  headline="Conoce"
+  accent="ZELYON"
+  subtitle="Un aliado tecnológico que entiende de negocios y los acompaña de principio a fin."
+>
+  <app-sphere-3d heroAside variant="about"></app-sphere-3d>
+</app-hero-section>
+
+<app-marquee [items]="pageMarquee"></app-marquee>
+
+<!-- ============ Marca ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="brand-card" appReveal>
+      <div class="brand-card__glow"></div>
+      <img [src]="logoSrc" (error)="onLogoError()" alt="ZELYON · tecnología en acción" class="brand-card__logo" loading="lazy" decoding="async" />
+      <p class="brand-card__slogan">Tecnología que trasciende</p>
+      <p class="brand-card__text">
+        Tecnología, estrategia y soluciones reales para impulsar a cada negocio que confía en nosotros.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Historia ============ -->
+<section class="section">
+  <div class="container">
+    <div class="about-historia">
+      <div class="about-historia__text" appReveal>
+        <span class="eyebrow">Nuestra historia</span>
+        <h2>Nacimos para unir tecnología y negocio</h2>
+        @for (p of historia; track p) {
+          <p>{{ p }}</p>
+        }
+      </div>
+      <div class="about-historia__stats" appReveal [revealDelay]="120">
+        <div class="about-stat">
+          <span class="icon-chip"><app-icon name="layers"></app-icon></span>
+          <div>
+            <strong>3 áreas</strong>
+            <span>Técnica, desarrollo y contable</span>
+          </div>
+        </div>
+        <div class="about-stat">
+          <span class="icon-chip icon-chip--purple"><app-icon name="users"></app-icon></span>
+          <div>
+            <strong>Trato 1 a 1</strong>
+            <span>Atención cercana y directa</span>
+          </div>
+        </div>
+        <div class="about-stat">
+          <span class="icon-chip"><app-icon name="seal"></app-icon></span>
+          <div>
+            <strong>Alianza fiscal</strong>
+            <span>Con T de León Despacho</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Misión / Visión ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="mv grid grid-2">
+      <article class="card mv__card" appReveal>
+        <span class="icon-chip"><app-icon name="target"></app-icon></span>
+        <h3>Misión</h3>
+        <p>
+          Ayudar a empresas, negocios y emprendedores a modernizar sus procesos mediante
+          tecnología, desarrollo, soporte y servicios administrativos, con un trato cercano
+          y soluciones a su medida.
+        </p>
+      </article>
+      <article class="card mv__card" appReveal [revealDelay]="120">
+        <span class="icon-chip icon-chip--purple"><app-icon name="eye"></app-icon></span>
+        <h3>Visión</h3>
+        <p>
+          Ser una empresa referente en soluciones tecnológicas integrales para negocios,
+          reconocida por su cercanía, su calidad y la confianza que genera en cada cliente.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Valores ============ -->
+<section class="section">
+  <div class="container">
+    <app-section-header
+      align="center"
+      eyebrow="Lo que nos define"
+      heading="Nuestros valores"
+      sub="Los principios que guían cada proyecto y cada relación con nuestros clientes."
+    ></app-section-header>
+    <div class="grid grid-3">
+      @for (v of values; track v.title) {
+        <app-service-card
+          [icon]="v.icon"
+          [title]="v.title"
+          [description]="v.description"
+          [variant]="$index % 2 === 0 ? 'cyan' : 'purple'"
+          [delay]="$index * 70"
+        ></app-service-card>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ Diferencial ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="differential" appReveal>
+      <div class="differential__glow"></div>
+      <span class="eyebrow">Nuestro diferencial</span>
+      <h2>No solo hacemos tecnología, <span class="gradient-text">entendemos negocios.</span></h2>
+      <p>
+        Antes de proponer una herramienta, entendemos tu operación: qué te quita tiempo y
+        dónde puedes crecer. Esa mirada convierte la tecnología en resultados reales.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Promo ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <app-promo-section
+      [reversed]="true"
+      variant="purple"
+      eyebrow="Acompañamiento integral"
+      title="De tu operación diaria a tu presencia digital"
+      [paragraphs]="[
+        'ZELYON acompaña a tu negocio desde su operación técnica hasta su presencia digital y su organización contable.',
+        'Mantenemos tus equipos, construimos tus herramientas y cuidamos tu parte fiscal. Todo conectado, con un mismo equipo de confianza.'
+      ]"
+      [points]="[
+        'Operación técnica estable y segura',
+        'Presencia digital y sistemas a la medida',
+        'Organización contable y fiscal al día'
+      ]"
+      icon="building"
+      badge="Una sola visión"
+    ></app-promo-section>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section">
+  <div class="container">
+    <app-section-header
+      eyebrow="Preguntas frecuentes"
+      heading="Resolvemos tus dudas sobre ZELYON"
+    ></app-section-header>
+    <app-faq-accordion [items]="faqs"></app-faq-accordion>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<app-cta-section
+  eyebrow="Trabajemos juntos"
+  title="¿Listo para llevar tu negocio al siguiente nivel?"
+  text="Cuéntanos qué necesitas y diseñamos contigo la mejor solución."
+  primaryLabel="Hablar con ZELYON"
+  secondaryLabel="Ver servicios técnicos"
+  secondaryLink="/servicios-tecnicos"
+></app-cta-section>

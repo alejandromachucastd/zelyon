@@ -1,0 +1,36 @@
+<div class="promo" [class.promo--rev]="reversed" [class.promo--purple]="variant === 'purple'">
+  <div class="promo__text" appReveal>
+    @if (eyebrow) {
+      <span class="eyebrow">{{ eyebrow }}</span>
+    }
+    <h2>{{ title }}</h2>
+    @for (p of paragraphs; track p) {
+      <p>{{ p }}</p>
+    }
+    @if (points.length) {
+      <ul class="promo__points">
+        @for (point of points; track point) {
+          <li>
+            <app-icon name="check"></app-icon>
+            <span>{{ point }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <div class="promo__visual" appReveal [revealDelay]="120">
+    <div class="promo__panel">
+      <div class="promo__halo"></div>
+      <span class="promo__icon">
+        <app-icon [name]="icon"></app-icon>
+      </span>
+      @if (badge) {
+        <span class="promo__badge">{{ badge }}</span>
+      }
+      <div class="promo__lines">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="fab" [class.is-open]="open">
+  <ul class="fab__list">
+    @for (s of socials; track s.label; let i = $index) {
+      <li class="fab__item" [style.--i]="socials.length - 1 - i">
+        <a
+          [href]="socialUrl(s.url)"
+          target="_blank"
+          rel="noopener"
+          (click)="close()"
+          class="fab__action"
+          [class]="'fab__action fab__action--' + s.icon"
+          [attr.aria-label]="s.label"
+        >
+          <app-icon [name]="s.icon"></app-icon>
+        </a>
+      </li>
+    }
+  </ul>
+
+  <button
+    type="button"
+    class="fab__trigger"
+    (click)="toggle()"
+    [attr.aria-expanded]="open"
+    aria-haspopup="true"
+    aria-label="Redes sociales"
+  >
+    <span class="fab__pulse" aria-hidden="true"></span>
+    <app-icon name="network" class="fab__icon fab__icon--open"></app-icon>
+    <app-icon name="plus" class="fab__icon fab__icon--close"></app-icon>
+  </button>
+</div>

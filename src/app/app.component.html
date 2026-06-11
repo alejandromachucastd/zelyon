@@ -1,0 +1,9 @@
+<app-particles></app-particles>
+<app-navbar></app-navbar>
+<main class="route-host" [@routeFade]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet"></router-outlet>
+</main>
+<app-footer></app-footer>
+<app-social-fab></app-social-fab>
+<app-back-to-top></app-back-to-top>
+<app-cursor></app-cursor>

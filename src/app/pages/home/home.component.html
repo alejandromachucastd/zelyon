@@ -1,0 +1,130 @@
+<app-hero-section
+  variant="home"
+  [backgroundImage]="'images/home-hero-lamp.png'"
+  [spotlight]="true"
+  headline="Hacemos que la tecnología"
+  accent="impulse tu negocio"
+  subtitle="Soluciones tecnológicas, desarrollo, soporte y contabilidad para hacer crecer tu negocio. ZELYON reúne todo en un solo lugar."
+>
+  <a routerLink="/contacto" class="btn btn-primary">
+    Solicitar cotización
+    <app-icon name="arrowRight"></app-icon>
+  </a>
+  <a routerLink="/servicios-tecnicos" class="btn btn-outline">Ver servicios</a>
+
+  <div heroMobile>
+    <app-sphere-3d variant="home"></app-sphere-3d>
+  </div>
+</app-hero-section>
+
+<app-marquee [items]="marqueeItems"></app-marquee>
+
+<section class="section">
+  <div class="container">
+    <app-section-header
+      align="center"
+      eyebrow="Lo que hacemos"
+      heading="Tres pilares para impulsar tu negocio"
+      sub="Combinamos soporte técnico, desarrollo de software y respaldo contable para que tengas todo cubierto."
+    ></app-section-header>
+
+    <div class="pillars grid grid-3">
+      @for (p of pillars; track p.title) {
+        <a [routerLink]="p.link" class="card pillar" appReveal [revealDelay]="$index * 100">
+          <span class="icon-chip" [class.icon-chip--purple]="p.variant === 'purple'">
+            <app-icon [name]="p.icon"></app-icon>
+          </span>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.description }}</p>
+          <div class="pillar__tags">
+            @for (t of p.tags; track t) {
+              <span class="pillar__tag">{{ t }}</span>
+            }
+          </div>
+          <span class="pillar__link">
+            Conocer más
+            <app-icon name="arrowRight"></app-icon>
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-promo-section
+      eyebrow="Todo en un solo lugar"
+      title="Todo lo que tu negocio necesita en un solo lugar"
+      [paragraphs]="[
+        'ZELYON reúne tecnología, soporte, desarrollo y respaldo contable en un mismo equipo. En lugar de coordinar a varios proveedores, trabajas con un aliado que entiende toda tu operación.',
+        'Desde reparar un equipo hasta lanzar tu presencia digital o mantener tu parte fiscal al día, te acompañamos en cada etapa.'
+      ]"
+      [points]="promoPoints"
+      icon="layers"
+      badge="Servicios integrales"
+    ></app-promo-section>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="container">
+    <div class="stats">
+      @for (s of stats; track s.label) {
+        <div appReveal="up" [revealDelay]="$index * 90">
+          <app-counter
+            [icon]="s.icon"
+            [target]="s.target"
+            [suffix]="s.suffix"
+            [label]="s.label"
+          ></app-counter>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-header
+      eyebrow="Por qué ZELYON"
+      heading="Beneficios de trabajar con nosotros"
+      sub="Más que un proveedor, un aliado tecnológico que se involucra con tu crecimiento."
+    ></app-section-header>
+
+    <div class="benefits">
+      @for (b of benefits; track b.title) {
+        <app-value-card
+          [icon]="b.icon"
+          [title]="b.title"
+          [description]="b.description"
+          [delay]="$index * 80"
+        ></app-value-card>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <app-section-header
+      align="center"
+      eyebrow="Cómo trabajamos"
+      heading="Un proceso claro de principio a fin"
+      sub="Metodología sencilla y transparente para que sepas exactamente qué esperar."
+    ></app-section-header>
+    <app-process-steps [steps]="process"></app-process-steps>
+  </div>
+</section>
+
+<app-testimonials></app-testimonials>
+
+<app-cta-section
+  eyebrow="Demos el primer paso"
+  title="Cuéntanos qué necesita tu negocio y te ayudamos a hacerlo realidad."
+  text="Recibe una orientación inicial sin compromiso. Te escuchamos y proponemos la mejor solución."
+  primaryLabel="Solicitar cotización"
+  primaryLink="/contacto"
+  secondaryLabel="Ver servicios"
+  secondaryLink="/desarrollo"
+></app-cta-section>

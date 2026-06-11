@@ -1,0 +1,17 @@
+<div class="faq">
+  @for (item of items; track item.q; let i = $index) {
+    <div class="faq__item" [class.is-open]="openIndex === i" appReveal [revealDelay]="i * 60">
+      <button class="faq__q" type="button" (click)="toggle(i)" [attr.aria-expanded]="openIndex === i">
+        <span>{{ item.q }}</span>
+        <span class="faq__icon">
+          <app-icon name="plus"></app-icon>
+        </span>
+      </button>
+      <div class="faq__a">
+        <div class="faq__a-inner">
+          <p>{{ item.a }}</p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

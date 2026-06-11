@@ -1,0 +1,101 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  pointer-events: none;
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host { display: block; }
+}
+
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    width 0.25s var(--ease),
+    height 0.25s var(--ease),
+    margin 0.25s var(--ease),
+    background 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    transform 0.18s var(--ease);
+}
+
+.cursor-ring {
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border: 1.5px solid rgba(244, 248, 255, 0.74);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.12), rgba(34, 211, 238, 0.03) 58%, transparent 72%);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.12) inset,
+    0 0 18px rgba(34, 211, 238, 0.22),
+    0 0 42px rgba(34, 211, 238, 0.08);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background:
+    radial-gradient(circle at 50% 50%, #ffffff 0 26%, var(--cyan-bright) 44%, #00d4ff 68%, rgba(0, 212, 255, 0.9) 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 0 14px rgba(34, 211, 238, 0.55),
+    0 0 28px rgba(34, 211, 238, 0.24);
+  will-change: transform;
+}
+
+:host(.is-on) .cursor-ring { opacity: 0.96; }
+:host(.is-on) .cursor-dot { opacity: 1; }
+
+:host(.is-active) .cursor-ring {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-color: rgba(255, 255, 255, 0.9);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.18), rgba(34, 211, 238, 0.06) 55%, transparent 74%);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.22) inset,
+    0 0 22px rgba(34, 211, 238, 0.34),
+    0 0 56px rgba(34, 211, 238, 0.14);
+}
+
+:host(.is-active) .cursor-dot {
+  opacity: 1;
+  transform: scale(0.72);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 0 18px rgba(34, 211, 238, 0.62),
+    0 0 34px rgba(34, 211, 238, 0.3);
+}
+
+:host(.is-down) .cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.2) inset,
+    0 0 20px rgba(34, 211, 238, 0.3);
+}
+
+:host(.is-down) .cursor-dot {
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host { display: none !important; }
+}

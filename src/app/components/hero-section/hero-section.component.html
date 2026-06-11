@@ -1,0 +1,51 @@
+<section
+  class="hero"
+  [class.hero--home]="variant === 'home'"
+  [class.hero--split]="hasAside"
+  [class.hero--immersive]="!!backgroundImage"
+  [class.hero--spotlight]="spotlight"
+  [style.--spot-x]="spotX + '%'"
+  [style.--spot-y]="spotY + '%'"
+  (mousemove)="updateSpotlight($event)"
+  (mouseleave)="resetSpotlight()"
+>
+  @if (backgroundImage) {
+    <div class="hero__media" aria-hidden="true" [style.background-image]="'url(' + backgroundImage + ')'">
+      <div class="hero__shade"></div>
+      @if (spotlight) {
+        <div class="hero__lamp"></div>
+      }
+    </div>
+  }
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__atmosphere" aria-hidden="true"></div>
+  <div class="hero__vignette" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--cyan" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--purple" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__content" appReveal>
+      @if (eyebrow) {
+        <div class="hero__eyebrow-wrap">
+          <span class="eyebrow">{{ eyebrow }}</span>
+        </div>
+      }
+      <h1 class="hero__title">{{ headline }}@if (accent) {<span class="gradient-text"> {{ accent }}</span>}</h1>
+      @if (subtitle) {
+        <p class="hero__sub">{{ subtitle }}</p>
+      }
+      <div class="hero__actions">
+        <ng-content select="a, button, [heroAction]"></ng-content>
+      </div>
+      <div class="hero__mobile-visual">
+        <ng-content select="[heroMobile]"></ng-content>
+      </div>
+    </div>
+
+    @if (hasAside) {
+      <div class="hero__aside" appReveal [revealDelay]="120">
+        <ng-content select="[heroAside]"></ng-content>
+      </div>
+    }
+  </div>
+</section>
